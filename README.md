@@ -74,8 +74,10 @@ There are no automated tests. Before publishing, check by hand that:
 1. The `version` in `update.xml` matches the `version` in the new bundle's `manifest.json` and the
    number in its file name.
 2. The `codebase` in `update.xml` points at the new `.crx` file on `main`.
-3. The `appid` in `update.xml` is unchanged. A different ID means a different signing key, and Chrome
-   treats it as a different extension.
+3. The `appid` in `update.xml` is unchanged, and the new bundle was signed with the same key as every
+   earlier one, so its own extension ID is that `appid`. An unchanged `update.xml` does not prove
+   this: a bundle signed with another key has another ID, and Chrome refuses it as an update. The
+   same holds for a rollback build.
 
 No CI runs on pull requests apart from Dependabot's auto-merge workflow for its own update PRs.
 
